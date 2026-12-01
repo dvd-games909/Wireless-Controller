@@ -1,0 +1,25 @@
+# Arduino / build artifacts
+build/
+.build/
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.a
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+.piolibdeps
+
+# Editor / IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# File di sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
