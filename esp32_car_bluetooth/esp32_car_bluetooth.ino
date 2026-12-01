@@ -26,8 +26,6 @@ typedef struct {
 Payload datiRicevuti;  // qui vengono salvati i dati in arrivo
 BluetoothSerial serialBT;
 
-char CMD;
-
 void setup() {
   Serial.begin(115200);
   serialBT.begin("Esp32-CAR1");
@@ -36,10 +34,11 @@ void setup() {
 }
 void MSG ()
 {
-  if (serialBT.available()){
-    CMD=serialBT.read();
+  // Riceve lo stesso payload binario usato dal trasmettitore ESP-NOW
+  if (serialBT.available() >= (int)sizeof(datiRicevuti)) {
+    serialBT.readBytes((uint8_t *)&datiRicevuti, sizeof(datiRicevuti));
+    ultimoPacchetto = millis();
   }
-
 }
 
 void scriviMotori(uint8_t pinA, uint8_t pinB, uint8_t val_pinA, uint8_t val_pinB){
@@ -48,6 +47,8 @@ void scriviMotori(uint8_t pinA, uint8_t pinB, uint8_t val_pinA, uint8_t val_pinB
 }
 
 void loop() {
+  MSG();
+
   if (millis() - ultimoPacchetto > TIMEOUT) {
     // nessun pacchetto da 500ms → ferma i motori
     datiRicevuti.M1 = 0;

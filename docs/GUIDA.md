@@ -59,4 +59,8 @@ La lettura ADC usa 12 bit (0–4095), 16 campioni in media per asse e una zona m
 
 ## 7. Nota sullo sketch Bluetooth
 
-`esp32_car_bluetooth` espone il dispositivo con il nome `Esp32-CAR1` e legge un carattere dalla seriale Bluetooth, ma **non è ancora collegato al payload dei quattro motori**: è una base di partenza per una futura versione. Per ora usa lo sketch ESP-NOW per la vettura.
+`esp32_car_bluetooth` è la variante in via di sviluppo: espone il dispositivo con il nome `Esp32-CAR1` e riceve gli stessi **8 byte binari** del payload ESP-NOW (4 × `int16_t`: M1, M2, M3, M4).
+
+La funzione `MSG()` viene richiamata all'inizio del `loop()`: quando arrivano almeno 8 byte, li copia in `datiRicevuti` e aggiorna `ultimoPacchetto`, così il timeout di 500 ms resta attivo anche in questa versione.
+
+L'app o il dispositivo che invia i comandi deve trasmettere il payload come 8 byte binari, nello stesso formato usato dal trasmettitore, non come testo. I pin dei motori di questa variante sono diversi da quelli dello sketch ESP-NOW: vedi [PINOUT.md](PINOUT.md).

@@ -4,6 +4,7 @@
 
 - **Tecnologia**: ESP-NOW, senza encryption (`peer.encrypt = false`), canale `0`.
 - **Direzione**: trasmettitore → vettura, un pacchetto ogni **100 ms**.
+- La variante Bluetooth (`esp32_car_bluetooth`) usa lo stesso payload binario, trasmesso però sulla seriale Bluetooth con nome `Esp32-CAR1`.
 - **Indirizzo destinatario**: impostato nel trasmettitore con `receiverMac`; deve coincidere con il MAC stampato dal ricevitore all'avvio.
 
 ## Payload

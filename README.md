@@ -10,7 +10,7 @@ Lo sketch del trasmettitore legge 4 assi joystick e 2 pulsanti, calcola la veloc
 | --- | --- | --- |
 | [`esp32c3_joystick_mapped/`](esp32c3_joystick_mapped) | Trasmettitore: lettura joystick, calibrazione, calcolo motori, invio ESP-NOW | ESP32-C3 SuperMini |
 | [`esp32_car_esp-now/`](esp32_car_esp-now) | Ricevitore ESP-NOW sulla vettura + pilotaggio dei 4 motori | ESP32 |
-| [`esp32_car_bluetooth/`](esp32_car_bluetooth) | Variante sperimentale con Bluetooth Serial (ancora incompleta) | ESP32 |
+| [`esp32_car_bluetooth/`](esp32_car_bluetooth) | Variante Bluetooth Serial, riceve lo stesso payload dell'ESP-NOW | ESP32 |
 
 Ogni cartella è uno sketch Arduino autonomo: il nome della cartella coincide con il nome del file `.ino`, come richiesto dall'IDE di Arduino. Il codice sorgente non è stato modificato.
 
